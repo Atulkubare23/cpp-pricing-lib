@@ -1,0 +1,10 @@
+build/
+build-*/
+*.so
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+.DS_Store

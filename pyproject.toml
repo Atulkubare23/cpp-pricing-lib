@@ -1,0 +1,19 @@
+[build-system]
+requires = ["scikit-build-core>=0.9", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "qpl"
+version = "1.0.0"
+description = "C++ derivatives pricing: Monte Carlo with AAD Greeks, Crank-Nicolson PDE, trees, Python bindings"
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+
+[tool.scikit-build]
+wheel.packages = ["python/qpl"]
+cmake.build-type = "Release"
+build.targets = ["_qpl"]
+install.components = []
+
+[tool.scikit-build.cmake.define]
+QPL_PYTHON = "ON"

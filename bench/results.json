@@ -1,0 +1,41 @@
+{"hardware_threads": 4,
+"throughput": [
+  {"product": "European", "model": "BlackScholes", "steps": 1, "paths": 2000000, "t1": 0.206751, "tn": 0.0443175},
+  {"product": "Asian (52 fixings)", "model": "BlackScholes", "steps": 52, "paths": 200000, "t1": 0.550946, "tn": 0.14774},
+  {"product": "European", "model": "Heston", "steps": 252, "paths": 100000, "t1": 2.53121, "tn": 0.720693}],
+"threads": [
+  {"threads": 1, "seconds": 2.4324, "speedup": 1},
+  {"threads": 2, "seconds": 1.29294, "speedup": 1.88129},
+  {"threads": 3, "seconds": 0.886751, "speedup": 2.74305},
+  {"threads": 4, "seconds": 0.631142, "speedup": 3.85397}],
+"variance_reduction": [
+  {"method": "Plain", "price": 5.25108, "std_error": 0.0242431, "seconds": 0.0722758, "efficiency": 1},
+  {"method": "Antithetic", "price": 5.25319, "std_error": 0.0125462, "seconds": 0.0931553, "efficiency": 2.89694},
+  {"method": "Antithetic + geometric control variate", "price": 5.25762, "std_error": 0.000471664, "seconds": 0.11133, "efficiency": 1715.11}],
+"aad": [
+  {"case": "European, Black-Scholes", "inputs": 4, "price": 0.015449, "aad": 0.05984, "bump": 0.18763, "max_rel_diff": 4.13683e-06},
+  {"case": "Asian (12), Heston", "inputs": 8, "price": 0.146753, "aad": 0.549771, "bump": 2.09428, "max_rel_diff": 0.00023833},
+  {"case": "Asian (52), 1 vol buckets", "inputs": 4, "price": 0.0751148, "aad": 0.235494, "bump": 0.547218, "max_rel_diff": 1.0391e-05},
+  {"case": "Asian (52), 2 vol buckets", "inputs": 5, "price": 0.0639809, "aad": 0.204628, "bump": 0.717149, "max_rel_diff": 2.52179e-07},
+  {"case": "Asian (52), 4 vol buckets", "inputs": 7, "price": 0.0669675, "aad": 0.206218, "bump": 1.10118, "max_rel_diff": 1.02514e-05},
+  {"case": "Asian (52), 8 vol buckets", "inputs": 11, "price": 0.064215, "aad": 0.206341, "bump": 1.48698, "max_rel_diff": 1.44464e-05},
+  {"case": "Asian (52), 13 vol buckets", "inputs": 16, "price": 0.0593534, "aad": 0.192929, "bump": 2.07207, "max_rel_diff": 3.12652e-05},
+  {"case": "Asian (52), 26 vol buckets", "inputs": 29, "price": 0.0655766, "aad": 0.195805, "bump": 3.96308, "max_rel_diff": 1.16297e-06},
+  {"case": "Asian (52), 52 vol buckets", "inputs": 55, "price": 0.0701224, "aad": 0.158635, "bump": 9.93281, "max_rel_diff": 0.000208933}],
+"pde": [
+  {"n": 50, "error": 0.00457301, "gamma_error": 5.50887e-07, "seconds": 4.5359e-05},
+  {"n": 100, "error": 0.00116161, "gamma_error": 1.37763e-09, "seconds": 0.000164476},
+  {"n": 200, "error": 0.000291516, "gamma_error": 8.61068e-09, "seconds": 0.000668642},
+  {"n": 400, "error": 7.29482e-05, "gamma_error": 2.66307e-09, "seconds": 0.00261634},
+  {"n": 800, "error": 1.82414e-05, "gamma_error": 6.9759e-10, "seconds": 0.0104391},
+  {"n": 1600, "error": 4.56062e-06, "gamma_error": 1.76398e-10, "seconds": 0.0425892}],
+"pde_no_rannacher": [
+  {"n": 50, "error": 0.00502059, "gamma_error": 2.49697e-06},
+  {"n": 100, "error": 0.00127346, "gamma_error": 7.63071e-07},
+  {"n": 200, "error": 0.000319478, "gamma_error": 1.99033e-07},
+  {"n": 400, "error": 7.99384e-05, "gamma_error": 5.02689e-08},
+  {"n": 800, "error": 1.99889e-05, "gamma_error": 1.2599e-08},
+  {"n": 1600, "error": 4.9975e-06, "gamma_error": 3.15191e-09}],
+"american": [
+  {"tree": 6.66067, "tree_s": 0.210875, "pde": 6.66042, "pde_s": 0.0263635}]
+}
